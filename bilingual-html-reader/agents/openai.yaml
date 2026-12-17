@@ -1,0 +1,4 @@
+interface:
+  display_name: "雙語文獻閱讀器"
+  short_description: "貼網址，產出可劃記與作筆記的雙語閱讀頁"
+  default_prompt: "使用 $bilingual-html-reader 將這個 arXiv 或網頁製成逐段英繁對照、附螢光筆與筆記的離線 HTML，由目前對話模型完成全文翻譯，不串接模型 API。"

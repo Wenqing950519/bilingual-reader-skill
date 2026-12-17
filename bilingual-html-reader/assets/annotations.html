@@ -1,0 +1,30 @@
+<div id="selection-tools" class="selection-tools" role="toolbar" aria-label="標記選取文字" data-reader-ui hidden>
+  <button type="button" data-highlight="yellow" aria-label="黃色螢光筆" title="黃色螢光筆"><span class="color-dot" data-color="yellow"></span></button>
+  <button type="button" data-highlight="green" aria-label="綠色螢光筆" title="綠色螢光筆"><span class="color-dot" data-color="green"></span></button>
+  <button type="button" data-highlight="blue" aria-label="藍色螢光筆" title="藍色螢光筆"><span class="color-dot" data-color="blue"></span></button>
+  <button type="button" data-highlight="pink" aria-label="粉色螢光筆" title="粉色螢光筆"><span class="color-dot" data-color="pink"></span></button>
+  <button type="button" data-add-selection-note>加筆記</button>
+  <span class="selection-hint">同色取消・異色換色</span>
+</div>
+<aside id="notes-panel" class="notes-panel" aria-label="我的筆記與螢光標記" data-reader-ui hidden>
+  <header class="notes-header"><h2>筆記與標記 <small id="annotation-count">0</small></h2><button id="notes-close" type="button" aria-label="關閉筆記">關閉</button></header>
+  <p class="annotation-help">選取原文或譯文，再選螢光筆或「加筆記」。點標記可換色，同色再點即取消，原有筆記保留；按 H 劃黃色、N 加筆記。</p>
+  <p id="annotation-status" class="annotation-status" role="status" aria-live="polite">筆記只儲存在此瀏覽器；可匯出備份。</p>
+  <button id="annotation-undo" type="button" hidden>復原剛才的刪除</button>
+  <div class="notes-actions">
+    <button id="notes-new" type="button">新增閱讀筆記</button>
+    <button id="notes-export-json" type="button">匯出備份</button>
+    <button id="notes-import" type="button">匯入備份</button>
+    <button id="notes-export-md" type="button">匯出 Markdown</button>
+    <button id="notes-export-html" type="button">另存含筆記 HTML</button>
+    <input id="notes-import-file" type="file" accept="application/json,.json" hidden>
+  </div>
+  <section id="annotation-editor" class="annotation-editor" hidden>
+    <blockquote id="annotation-quote"></blockquote>
+    <label for="annotation-note">我的筆記 <small>輸入後自動儲存</small></label>
+    <textarea id="annotation-note" rows="5" maxlength="20000" placeholder="寫下你的理解、疑問，或之後想查的資料……"></textarea>
+    <div class="annotation-edit-actions"><label for="annotation-color">標記顏色</label><select id="annotation-color"><option value="yellow">黃色</option><option value="green">綠色</option><option value="blue">藍色</option><option value="pink">粉色</option><option value="none">不劃色（保留筆記）</option></select><button id="annotation-jump" type="button">回到標記</button><button id="annotation-delete" type="button">刪除此筆</button></div>
+  </section>
+  <label class="sr-only" for="annotation-search">搜尋筆記與引文</label><input id="annotation-search" type="search" placeholder="搜尋筆記與引文">
+  <div id="annotation-list" class="annotation-list"></div>
+</aside>
