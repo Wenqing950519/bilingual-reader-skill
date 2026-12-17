@@ -473,7 +473,7 @@ def build(job, output):
     if m.get("license_url"):
         license_note = ' · <a href="' + html.escape(m["license_url"], quote=True) + '">原作授權</a>'
     metadata = '<a href="' + html.escape(m["source_url"], quote=True) + '">原文來源</a>' + license_note
-    metadata += ' · ' + str(len(translations)) + ' 段對照 · Codex 翻譯／重新排版，非作者原譯'
+    metadata += ' · ' + str(len(translations)) + ' 段對照 · AI 翻譯與重新排版，非作者原譯'
     document = '<!doctype html><html lang="zh-Hant-TW" data-theme="dark" data-mode="bilingual"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'sha256-' + script_hash + '\'; base-uri \'none\'; form-action \'none\'"><title>' + html.escape(m["title"]) + '｜雙語閱讀</title><style>' + css + '</style></head><body>'
     document += '<a class="skip" href="#reading">跳至正文</a><header class="toolbar"><button id="toc-toggle" aria-controls="contents" aria-expanded="false">目錄</button><a class="reader-brand" href="#reading">雙語閱讀</a><div class="controls"><label class="sr-only" for="mode">閱讀模式</label><select id="mode"><option value="bilingual">雙語對照</option><option value="original">僅原文</option><option value="translation">僅譯文</option></select><button id="smaller" aria-label="縮小字級">A−</button><button id="larger" aria-label="放大字級">A＋</button><button id="theme" aria-label="切換淺色模式">淺色</button><button id="notes-toggle" aria-controls="notes-panel" aria-expanded="false">筆記 0</button><button id="print">列印／PDF</button></div></header><div id="progress" aria-hidden="true"></div>'
     document += '<aside id="contents" aria-label="章節目錄"><div class="toc-title">CONTENTS <span>目錄</span></div><nav>' + ''.join(toc) + '</nav></aside><main id="reading" data-document-id="' + html.escape(m["job_id"], quote=True) + '" data-source-url="' + html.escape(m["source_url"], quote=True) + '"><div class="source-meta">' + metadata + '</div>' + str(soup) + '<footer class="endnote">原文、引用與圖表保留供對照；參考文獻、作者資料、程式碼及圖內文字維持原語言。<br>此檔案可離線閱讀。' + metadata + '</footer></main>' + annotations_ui + '<script>' + js + '</script></body></html>'
@@ -553,7 +553,7 @@ def main():
                     raise ReaderError("Input is not HTML. This skill does not parse PDF files")
                 raw = decode_html(data, encoding)
             m = prepare_html(raw, url, args.job, args.selector, allow_network=True, license_url=args.license)
-            result = {"job_id": m["job_id"], "title": m["title"], "stats": m["stats"], "next": "Run next, fill translation in Codex, then import. Repeat until pending=0."}
+            result = {"job_id": m["job_id"], "title": m["title"], "stats": m["stats"], "next": "Run next, fill translations in the current conversation, then import. Repeat until pending=0."}
         elif args.command == "next":
             if args.max_words < 1 or args.max_items < 1:
                 raise ReaderError("Batch limits must be positive")

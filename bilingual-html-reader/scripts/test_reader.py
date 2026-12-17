@@ -101,6 +101,16 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(report["translated"], len(self.manifest["segments"]))
         self.assertEqual(report["duplicate_ids"], [])
 
+    def test_reader_does_not_assume_which_model_translated(self):
+        reader.import_batch(self.job, self.translated(self.manifest["segments"]))
+        out = Path(self.temp.name) / "reader.html"
+        reader.build(self.job, out)
+        soup = reader.BeautifulSoup(out.read_text("utf-8"), "html.parser")
+        for selector in (".source-meta", ".endnote"):
+            text = soup.select_one(selector).get_text()
+            self.assertNotIn("Codex", text)
+            self.assertIn("AI 翻譯", text)
+
     def test_html_in_translation_is_escaped(self):
         b = self.translated(self.manifest["segments"])
         b["items"][0]["translation"] += '<img src=x onerror=BAD()>'
